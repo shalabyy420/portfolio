@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youssef Magdi Shalaby - Data Analysis Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            width: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+            padding: 0 2rem;
+            margin-top: 80px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .hero .description a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .skills-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .skill-info h4 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .skill-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .skill-level {
+            background: #007bff;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .skill-level.intermediate {
+            background: #17a2b8;
+        }
+
+        .skill-level.advanced {
+            background: #28a745;
+        }
+
+        .skill-level.expert {
+            background: #dc3545;
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #007bff;
+        }
+
+        .education-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .education-card .institution {
+            color: #007bff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .date-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .education-card .description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #e7f3ff;
+            color: #007bff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cert-year {
+            background: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .cert-card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-card .cert-org {
+            color: #007bff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-card .cert-type {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-card .cert-desc {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-icon {
+            width: 40px;
+            height: 40px;
+            background: #007bff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .project-card h3 {
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .project-card .project-desc {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-features h4 {
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            color: #666;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .features-list li::before {
+            content: "•";
+            color: #007bff;
+            position: absolute;
+            left: 0;
+        }
+
+        .project-metrics {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-metrics h4 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .metric-item .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #007bff;
+        }
+
+        .metric-item .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-section h3 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .collaboration-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .collaboration-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .collaboration-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Youssef Magdi</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Youssef Magdi Shalaby</h1>
+            <p class="subtitle">Data Analysis Specialist</p>
+            <p class="description">
+                Transforming complex data into actionable insights with expertise in <a href="#">Excel</a>, <a href="#">SQL</a>, 
+                <a href="#">Python, and Tableau</a>. Specialized in KPI reporting, dashboard development, and 
+                delivering analytical solutions that drive business growth.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    View My Work →
+                </a>
+                <a href="#" class="btn btn-secondary">
+                    📄 Download CV
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    ✉️ Contact
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="mailto:shalabyyy420@gmail.com">✉️</a>
+                <a href="https://linkedin.com/in/youssef-shalaby-45ab15244">💼</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">
+                As a dedicated Data Analysis Specialist with a strong foundation in pharmacy and analytical sciences, I 
+                bring a unique perspective to data interpretation and business intelligence. My expertise spans across 
+                multiple analytical tools and methodologies, enabling me to transform complex datasets into clear, 
+                actionable insights that drive strategic decision-making.
+            </p>
+            <p class="section-subtitle">
+                With hands-on experience in Excel advanced functions, SQL database management, Python 
+                programming, and Tableau visualization, I specialize in creating comprehensive dashboards and KPI 
+                reporting systems that empower organizations to make data-driven decisions with confidence.
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical Expertise</h2>
+            <p class="section-subtitle">
+                A comprehensive skill set combining technical proficiency with strong analytical 
+                capabilities to deliver impactful business solutions.
+            </p>
+
+            <div class="skills-grid">
+                <div class="skills-category">
+                    <h3>⚙️ Technical Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Excel</h4>
+                            <p>Expert</p>
+                        </div>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>SQL</h4>
+                            <p>Advanced</p>
+                        </div>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Python</h4>
+                            <p>Intermediate</p>
+                        </div>
+                        <span class="skill-level intermediate">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Tableau</h4>
+                            <p>Advanced</p>
+                        </div>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>KPI Reporting</h4>
+                            <p>Expert</p>
+                        </div>
+                        <span class="skill-level expert">Expert</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Dashboard Development</h4>
+                            <p>Advanced</p>
+                        </div>
+                        <span class="skill-level advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3>📊 Data Analysis Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Data Cleaning & Preparation</h4>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Data Analysis & Exploration</h4>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Data Visualization</h4>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Reporting & Presentation</h4>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <h4>Predictive Analytics & Modeling</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <h2 class="section-title">Education & Certifications</h2>
+            <p class="section-subtitle">
+                A solid educational foundation complemented by specialized training in data analysis and 
+                business intelligence technologies.
+            </p>
+
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>🎓 Academic Background</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="color: #333; margin-bottom: 0.5rem;">Bachelor of Pharmacy</h4>
+                        <p class="institution">Minufiya University</p>
+                        <p class="date-location">📅 2021-not graduated yet 📍 Egypt</p>
+                        <p class="description">
+                            Strong foundation in analytical thinking, research methodology, and attention to detail.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Analytical Chemistry</span>
+                            <span class="tag">Research Methods</span>
+                            <span class="tag">Statistical Analysis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>🏆 Professional Certifications</h3>
+                    <div class="certifications-grid" style="margin-top: 1.5rem;">
+                        <div class="cert-card">
+                            <div class="cert-year">2024</div>
+                            <h4>DEPI Scholarship</h4>
+                            <p class="cert-org">Digital Egypt Platform Initiative</p>
+                            <p class="cert-type">Data Analysis Program</p>
+                            <p class="cert-desc">Comprehensive training in data analysis tools and methodologies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">
+                Real-world applications of data analysis expertise, demonstrating problem-solving 
+                capabilities and technical proficiency in delivering business value.
+            </p>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">📊</div>
+                        <h3>Sales Analysis Dashboard</h3>
+                    </div>
+                    
+                    <div class="tags" style="margin-bottom: 1rem;">
+                        <span class="tag">Excel</span>
+                        <span class="tag">Power Query</span>
+                        <span class="tag">Power Pivot</span>
+                        <span class="tag">Data Visualization</span>
+                    </div>
+
+                    <p class="project-desc">
+                        Comprehensive sales performance dashboard analyzing revenue trends, customer 
+                        segments, and product performance across multiple regions.
+                    </p>
+
+                    <div class="project-features">
+                        <h4>🔧 Key Features</h4>
+                        <ul class="features-list">
+                            <li>Data cleaning and transformation from multiple sources</li>
+                            <li>Interactive Power Query data modeling</li>
+                            <li>Advanced Power Pivot calculations and KPIs</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-metrics">
+                        <h4>📊 Project Metrics</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-value">50K+</div>
+                                <div class="metric-label">Data Points Processed</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">15 hours/week</div>
+                                <div class="metric-label">Time Saved</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">95%</div>
+                                <div class="metric-label">Accuracy Improvement</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="#" class="btn btn-primary">🔗 View Details</a>
+                        <a href="#" class="btn btn-secondary">📄 Docs</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="section-subtitle">
+                Ready to transform your data into actionable insights? Let's discuss how my analytical 
+                expertise can drive your business forward.
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-section">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <a href="mailto:shalabyyy420@gmail.com">shalabyyy420@gmail.com</a>
+                        <p>Professional inquiries and collaborations</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>💼 LinkedIn</h4>
+                        <a href="https://linkedin.com/in/youssef-shalaby-45ab15244">linkedin.com/in/youssef-shalaby-45ab15244</a>
+                        <p>Professional network and career updates</p>
+                    </div>
+                </div>
+
+                <div class="contact-section">
+                    <h3>Ready to Collaborate?</h3>
+                    <div class="collaboration-item">
+                        <h4>🏢 For Employers</h4>
+                        <p>Looking for a data analyst who can transform complex datasets into 
+                        clear, actionable business insights.</p>
+                    </div>
+                    <div class="collaboration-item">
+                        <h4>🤝 For Collaborations</h4>
+                        <p>Interested in partnering on data analysis projects or knowledge 
+                        sharing initiatives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
